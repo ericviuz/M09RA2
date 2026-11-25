@@ -25,7 +25,7 @@ public class DormAleatori extends Thread {
     }
 
     public static void main(String[] args) {
-
+System.out.println("-- Fi del main --------------");
         DormAleatori f1 = new DormAleatori("Joan");
         DormAleatori f2 = new DormAleatori("Pep");
         f1.start();
