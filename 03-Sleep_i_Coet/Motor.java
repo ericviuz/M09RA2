@@ -1,41 +1,57 @@
+import java.util.Random;
+
 public class Motor extends Thread {
-    private int potenciaObjetivo;
-    private int potenciaActual;
+    private int potenciaObjetivo = 0;
+    private int potenciaActual = 0;
     private boolean motorEnMarcha = true;
+    private boolean apagar = false;
+
     public Motor(String nombre) {
         super(nombre);
-        potenciaActual = 0;
-        potenciaObjetivo = 0;
     }
 
-    public void setPotencia(int p){
+    public void setPotencia(int p) {
         potenciaObjetivo = p;
+        if (p == 0) {
+            apagar = true;
+        }
     }
 
-    @Override 
+    @Override
     public void run() {
+        Random rnd = new Random();
+
         while (motorEnMarcha) {
-            if (potenciaObjetivo == 0) {
-                motorEnMarcha=false;
+            try {
+                Thread.sleep(1000 + rnd.nextInt(1001));
+            } catch (InterruptedException e) {
+                return;
             }
 
-            while (potenciaActual!=potenciaObjetivo) {
-                if (potenciaActual < potenciaObjetivo) {
+            int objetivo = potenciaObjetivo;
+
+            if (potenciaActual != objetivo) {
+                String accion;
+
+                if (potenciaActual < objetivo) {
                     potenciaActual++;
-                }
-                if (potenciaActual > potenciaObjetivo) {
+                    accion = "Incre.";
+                } else {
                     potenciaActual--;
-                } 
-                    
-                
+                    accion = "Decre.";
+                }
+
+                if (potenciaActual == objetivo) {
+                    accion = "FerRes";
+                }
+
+                System.out.printf("%s: %s Objectiu: %d Actual: %d%n",
+                        getName(), accion, objetivo, potenciaActual);
+            }
+
+            if (apagar && potenciaActual == 0) {
+                motorEnMarcha = false;
             }
         }
     }
-
-    public void imprimirPotencias(boolean increment,int pA, int pO){
-        if (increment) {
-        System.out.println("Motor " + getName() + "Incre." + );  
-        }
-    }
-
 }
