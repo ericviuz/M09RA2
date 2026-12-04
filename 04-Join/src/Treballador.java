@@ -28,7 +28,7 @@ public class Treballador extends Thread {
     public void run() {
         for (int edat_actual = edat_inicial_treball; edat_actual < edat_fi_treball; edat_actual++) {
             for (int i = 0; i < 12; i++) {
-                cobra();
+                cobra();z
                 pagaImpostos();   
             }
         }
