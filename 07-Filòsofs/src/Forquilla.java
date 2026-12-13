@@ -2,8 +2,8 @@ public class Forquilla {
     private int numForquilla;
     private boolean enUs;
 
-    public Forquilla(int numForquilla){
-        this.numForquilla=numForquilla;
+    public Forquilla(int numForquilla) {
+        this.numForquilla = numForquilla;
     }
 
     public int getNumForquilla() {
@@ -21,7 +21,4 @@ public class Forquilla {
     public boolean isEnUs() {
         return enUs;
     }
-
-
-
 }
